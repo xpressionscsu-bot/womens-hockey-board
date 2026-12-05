@@ -168,237 +168,237 @@
         "rank": 1,
         "team": "Ohio State",
         "conference": {
-          "gp": 12,
-          "pts": 33,
-          "pt_pct": 0.917,
-          "w": 11,
+          "gp": 13,
+          "pts": 36,
+          "pt_pct": 0.923,
+          "w": 12,
           "l": 1,
           "t": 0,
           "ow": 0,
           "ol": 0,
           "sow": 0,
-          "gf": 53,
-          "ga": 27,
-          "combined": "11-1-0 (0-0-0)",
-          "gf_ga": "53-27"
+          "gf": 57,
+          "ga": 30,
+          "combined": "12-1-0 (0-0-0)",
+          "gf_ga": "57-30"
         },
         "overall": {
-          "gp": 16,
-          "w": 15,
+          "gp": 17,
+          "w": 16,
           "l": 1,
           "t": 0,
-          "gf": 68,
-          "ga": 29,
-          "combined": "15-1-0",
-          "gf_ga": "68-29"
+          "gf": 72,
+          "ga": 32,
+          "combined": "16-1-0",
+          "gf_ga": "72-32"
         }
       },
       {
         "rank": 2,
-        "team": "Minnesota",
-        "conference": {
-          "gp": 10,
-          "pts": 26,
-          "pt_pct": 0.867,
-          "w": 9,
-          "l": 1,
-          "t": 0,
-          "ow": 1,
-          "ol": 0,
-          "sow": 0,
-          "gf": 45,
-          "ga": 21,
-          "combined": "9-1-0 (1-0-0)",
-          "gf_ga": "45-21"
-        },
-        "overall": {
-          "gp": 16,
-          "w": 14,
-          "l": 2,
-          "t": 0,
-          "gf": 72,
-          "ga": 29,
-          "combined": "14-2-0",
-          "gf_ga": "72-29"
-        }
-      },
-      {
-        "rank": 3,
         "team": "Wisconsin",
         "conference": {
-          "gp": 10,
-          "pts": 24,
-          "pt_pct": 0.8,
-          "w": 8,
+          "gp": 11,
+          "pts": 27,
+          "pt_pct": 0.818,
+          "w": 9,
           "l": 2,
           "t": 0,
           "ow": 0,
           "ol": 0,
           "sow": 0,
-          "gf": 58,
-          "ga": 18,
-          "combined": "8-2-0 (0-0-0)",
-          "gf_ga": "58-18"
+          "gf": 64,
+          "ga": 19,
+          "combined": "9-2-0 (0-0-0)",
+          "gf_ga": "64-19"
         },
         "overall": {
-          "gp": 16,
-          "w": 14,
+          "gp": 17,
+          "w": 15,
           "l": 2,
           "t": 0,
-          "gf": 97,
-          "ga": 22,
-          "combined": "14-2-0",
-          "gf_ga": "97-22"
+          "gf": 103,
+          "ga": 23,
+          "combined": "15-2-0",
+          "gf_ga": "103-23"
         }
       },
       {
-        "rank": 4,
-        "team": "St. Cloud State",
+        "rank": 3,
+        "team": "Minnesota",
         "conference": {
-          "gp": 12,
-          "pts": 17,
-          "pt_pct": 0.472,
-          "w": 6,
-          "l": 6,
+          "gp": 11,
+          "pts": 26,
+          "pt_pct": 0.788,
+          "w": 9,
+          "l": 2,
           "t": 0,
           "ow": 1,
           "ol": 0,
           "sow": 0,
-          "gf": 23,
-          "ga": 34,
-          "combined": "6-6-0 (1-0-0)",
-          "gf_ga": "23-34"
+          "gf": 46,
+          "ga": 27,
+          "combined": "9-2-0 (1-0-0)",
+          "gf_ga": "46-27"
         },
         "overall": {
-          "gp": 18,
-          "w": 8,
-          "l": 10,
+          "gp": 17,
+          "w": 14,
+          "l": 3,
           "t": 0,
-          "gf": 39,
-          "ga": 51,
-          "combined": "8-10-0",
-          "gf_ga": "39-51"
+          "gf": 73,
+          "ga": 35,
+          "combined": "14-3-0",
+          "gf_ga": "73-35"
         }
       },
       {
-        "rank": 5,
+        "rank": 4,
         "team": "Minnesota Duluth",
         "conference": {
-          "gp": 10,
-          "pts": 16,
-          "pt_pct": 0.533,
-          "w": 5,
+          "gp": 11,
+          "pts": 19,
+          "pt_pct": 0.576,
+          "w": 6,
           "l": 5,
           "t": 0,
           "ow": 0,
           "ol": 1,
           "sow": 0,
-          "gf": 28,
-          "ga": 19,
-          "combined": "5-5-0 (0-1-0)",
-          "gf_ga": "28-19"
+          "gf": 31,
+          "ga": 20,
+          "combined": "6-5-0 (0-1-0)",
+          "gf_ga": "31-20"
         },
         "overall": {
-          "gp": 14,
-          "w": 8,
+          "gp": 15,
+          "w": 9,
           "l": 6,
           "t": 0,
-          "gf": 37,
-          "ga": 24,
-          "combined": "8-6-0",
-          "gf_ga": "37-24"
+          "gf": 40,
+          "ga": 25,
+          "combined": "9-6-0",
+          "gf_ga": "40-25"
+        }
+      },
+      {
+        "rank": 5,
+        "team": "St. Cloud State",
+        "conference": {
+          "gp": 13,
+          "pts": 17,
+          "pt_pct": 0.436,
+          "w": 6,
+          "l": 7,
+          "t": 0,
+          "ow": 1,
+          "ol": 0,
+          "sow": 0,
+          "gf": 24,
+          "ga": 37,
+          "combined": "6-7-0 (1-0-0)",
+          "gf_ga": "24-37"
+        },
+        "overall": {
+          "gp": 19,
+          "w": 8,
+          "l": 11,
+          "t": 0,
+          "gf": 40,
+          "ga": 54,
+          "combined": "8-11-0",
+          "gf_ga": "40-54"
         }
       },
       {
         "rank": 6,
         "team": "St. Thomas",
         "conference": {
-          "gp": 12,
-          "pts": 7,
-          "pt_pct": 0.194,
+          "gp": 13,
+          "pts": 8,
+          "pt_pct": 0.205,
           "w": 2,
-          "l": 10,
+          "l": 11,
           "t": 0,
           "ow": 0,
-          "ol": 1,
+          "ol": 2,
           "sow": 0,
-          "gf": 18,
-          "ga": 42,
-          "combined": "2-10-0 (0-1-0)",
-          "gf_ga": "18-42"
+          "gf": 20,
+          "ga": 45,
+          "combined": "2-11-0 (0-2-0)",
+          "gf_ga": "20-45"
         },
         "overall": {
-          "gp": 16,
+          "gp": 17,
           "w": 6,
-          "l": 10,
+          "l": 11,
           "t": 0,
-          "gf": 33,
-          "ga": 45,
-          "combined": "6-10-0",
-          "gf_ga": "33-45"
+          "gf": 35,
+          "ga": 48,
+          "combined": "6-11-0",
+          "gf_ga": "35-48"
         }
       },
       {
         "rank": 7,
         "team": "Minnesota State",
         "conference": {
-          "gp": 10,
+          "gp": 11,
           "pts": 6,
-          "pt_pct": 0.2,
+          "pt_pct": 0.182,
           "w": 2,
-          "l": 8,
+          "l": 9,
           "t": 0,
           "ow": 0,
           "ol": 0,
           "sow": 0,
-          "gf": 14,
-          "ga": 41,
-          "combined": "2-8-0 (0-0-0)",
-          "gf_ga": "14-41"
+          "gf": 17,
+          "ga": 45,
+          "combined": "2-9-0 (0-0-0)",
+          "gf_ga": "17-45"
         },
         "overall": {
-          "gp": 15,
+          "gp": 16,
           "w": 6,
-          "l": 8,
+          "l": 9,
           "t": 1,
-          "gf": 34,
-          "ga": 52,
-          "combined": "6-8-1",
-          "gf_ga": "34-52"
+          "gf": 37,
+          "ga": 56,
+          "combined": "6-9-1",
+          "gf_ga": "37-56"
         }
       },
       {
         "rank": 8,
         "team": "Bemidji State",
         "conference": {
-          "gp": 12,
-          "pts": 3,
-          "pt_pct": 0.083,
-          "w": 1,
+          "gp": 13,
+          "pts": 5,
+          "pt_pct": 0.128,
+          "w": 2,
           "l": 11,
           "t": 0,
-          "ow": 0,
+          "ow": 1,
           "ol": 0,
           "sow": 0,
-          "gf": 16,
-          "ga": 53,
-          "combined": "1-11-0 (0-0-0)",
-          "gf_ga": "16-53"
+          "gf": 19,
+          "ga": 55,
+          "combined": "2-11-0 (1-0-0)",
+          "gf_ga": "19-55"
         },
         "overall": {
-          "gp": 16,
-          "w": 3,
+          "gp": 17,
+          "w": 4,
           "l": 13,
           "t": 0,
-          "gf": 27,
-          "ga": 64,
-          "combined": "3-13-0",
-          "gf_ga": "27-64"
+          "gf": 30,
+          "ga": 66,
+          "combined": "4-13-0",
+          "gf_ga": "30-66"
         }
       }
     ],
     "status": "ok",
-    "updated_at": "2026-12-01T00:02:56+00:00"
+    "updated_at": "2026-12-05T17:31:02+00:00"
   },
-  "generated_at": "2026-12-01T00:02:56+00:00"
+  "generated_at": "2026-12-05T17:31:02+00:00"
 }
