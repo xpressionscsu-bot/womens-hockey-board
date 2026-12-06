@@ -2,7 +2,7 @@ name: Update data and deploy site
 
 on:
   schedule:
-    - cron: "0 16,17,18 * * *"          # every day at 11 AM Central (17:00 UTC; winter time)
+    - cron: "0 15,16,17 * * *"          # every day at 11 AM Central (17:00 UTC; winter time)
     - cron: "30 15,19,23 * * 1,2" # Monday and Tuesday afternoons: the weekly poll
   workflow_dispatch:               # Actions tab > Run workflow
   push:
