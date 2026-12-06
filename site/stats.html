@@ -75,6 +75,8 @@ td.rk { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; 
 td.nat { color: var(--muted); }
 td.team { font-weight: 600; }
 tr.member td { background: var(--member-tint); }
+tr.scsu td { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); font-weight: 700; }
+tr.scsu td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
 .tag { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 3px; background: var(--ice); color: var(--surface); margin-left: 6px; vertical-align: 2px; }
 
 .matrix th, .matrix td { text-align: center; }
@@ -162,6 +164,8 @@ function renderChips(lists, activeKey) {
   }).join("");
 }
 
+function isScsu(name) { return /^\s*(st\.?|saint)\s+cloud/i.test(String(name == null ? "" : name)); }
+
 function renderTable(list, scope, confName) {
   if (!list) return '<div class="empty">No statistics yet.</div>';
   if (!list.rows || !list.rows.length) {
@@ -182,11 +186,12 @@ function renderTable(list, scope, confName) {
       }
       return '<td class="' + (isLeft(list.columns[i]) ? "l" : "") + '">' + esc(v) + "</td>";
     }).join("");
-    return "<tr" + (!conf && r.conf ? ' class="member"' : "") + '><td class="rk">' + esc(conf ? r.conf_rank : r.rank) + "</td>" +
+    var isS = isScsu(r.team) || isScsu(r.cells[list.team_col]);
+    return "<tr" + (isS ? ' class="scsu"' : (!conf && r.conf ? ' class="member"' : "")) + '><td class="rk">' + esc(conf ? r.conf_rank : r.rank) + "</td>" +
       (conf ? '<td class="nat">' + esc(r.rank) + "</td>" : "") + cells + "</tr>";
   }).join("");
   var note = list.section === "teams" ? "" :
-    '<div class="note"><p>Tied players share a rank (T). ' + (conf ? "Conf. is the rank among " + esc(confName) + " players, Nat. is the national rank." : "Highlighted rows are " + esc(confName) + " players.") + "</p></div>";
+    '<div class="note"><p>Tied players share a rank (T). ' + (conf ? "Conf. is the rank among " + esc(confName) + " players, Nat. is the national rank." : "Shaded rows are " + esc(confName) + " players; St. Cloud State is highlighted in bold with a red edge.") + "</p></div>";
   return '<div class="scroll"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" + staleNote(list) + note;
 }
 
@@ -211,7 +216,7 @@ function renderMatrix(lists, conf) {
       var p = x.total > 1 ? Math.round((1 - (x.n - 1) / (x.total - 1)) * 45) : 45;
       return '<td class="heat" style="--p:' + p + '%">' + esc(x.rank) + "</td>";
     }).join("");
-    return '<tr><td class="l">' + esc(t.team) + "</td>" + cells + '<td class="avg">' + (t.mean == null ? "–" : t.mean.toFixed(1)) + "</td></tr>";
+    return '<tr' + (isScsu(t.team) ? ' class="scsu"' : '') + '><td class="l">' + esc(t.team) + "</td>" + cells + '<td class="avg">' + (t.mean == null ? "–" : t.mean.toFixed(1)) + "</td></tr>";
   }).join("");
   return '<div class="scroll matrix"><table><thead><tr>' + head + "</tr></thead><tbody>" + body + "</tbody></table></div>" +
     '<div class="note"><p>National rank among all Division I teams in each category. 1 is best, and a darker cell is a better rank. Penalty minutes are not included. Teams are ordered by their average rank.</p></div>';
