@@ -222,6 +222,36 @@ function renderMatrix(lists, conf) {
     '<div class="note"><p>National rank among all Division I teams in each category. 1 is best, and a darker cell is a better rank. Penalty minutes are not included. Teams are ordered by their average rank.</p></div>';
 }
 
+function fromPublic(d) {
+  if (!d || !d.ncaa) return d;
+  var sections = {};
+  Object.keys(d.ncaa).forEach(function (sec) {
+    var who = sec === "teams" ? "teams" : "players";
+    sections[sec] = Object.keys(d.ncaa[sec]).map(function (key) {
+      var st = d.ncaa[sec][key], cols = st.columns || [];
+      var fields = cols.map(function (c) { return c.field; });
+      var rows = [], seen = {};
+      function cellsOf(e) { return fields.map(function (f) { return e[f] == null ? "" : e[f]; }); }
+      (st[who] || []).forEach(function (e) {
+        var r = { rank: e.rank, n: e.rank_number, team: e.team || "", conf: e.school || null, top: true, cells: cellsOf(e) };
+        if (e.conference_rank) r.conf_rank = e.conference_rank;
+        rows.push(r); seen[r.n + "|" + r.cells.join("|")] = r;
+      });
+      var cst = (d.conference[sec] || {})[key] || {};
+      (cst[who] || []).forEach(function (e) {
+        var cells = cellsOf(e), k = e.rank_number + "|" + cells.join("|");
+        if (seen[k]) seen[k].conf_rank = e.rank;
+        else rows.push({ rank: e.national_rank, n: e.rank_number, team: e.team || "", conf: e.school || null, top: false, cells: cells, conf_rank: e.rank });
+      });
+      return { key: key, label: st.label, short: st.short, section: sec, source: st.source, status: st.status,
+        total: st.total, columns: cols.map(function (c) { return c.label; }),
+        team_col: Math.max(0, fields.indexOf("team")), rows: rows };
+    });
+  });
+  return { league: d.league, source: d.source, through: d.through, status: d.status, generated_at: d.generated_at,
+    conference: { name: d.conference_name, teams: d.conference_teams || [] }, sections: sections };
+}
+
 function activeList(tab) {
   var lists = (DATA.sections && DATA.sections[tab]) || [];
   var found = lists.filter(function (l) { return l.key === STATE.pick[tab]; })[0];
@@ -281,12 +311,12 @@ if (typeof document !== "undefined" && typeof module === "undefined") {
   });
   fetch("stats.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (d) { DATA = d; init(); })
+    .then(function (d) { DATA = fromPublic(d); init(); })
     .catch(function (err) {
       $("asof").textContent = "Stats are not available yet. They appear here after the next scheduled update has run (" + err.message + ").";
     });
 }
-if (typeof module !== "undefined") { module.exports = { renderTable: renderTable, renderMatrix: renderMatrix, renderChips: renderChips }; }
+if (typeof module !== "undefined") { module.exports = { renderTable: renderTable, renderMatrix: renderMatrix, renderChips: renderChips, fromPublic: fromPublic }; }
 </script>
 </body>
 </html>
