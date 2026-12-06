@@ -325,6 +325,95 @@ def build_list(fetcher, section, kind, path, label, short):
     }
 
 
+# ------------------------------------------------- public JSON layout
+# Inside the scraper each list is a flat table (columns + cells). The file people read
+# is reshaped into  ncaa / conference  ->  skaters|goalies|teams  ->  <stat>  ->  players|teams,
+# with every number under its own named field.
+def field_names(columns):
+    names, used = [], set()
+    for c in columns:
+        n = c.strip().lower().replace("%", " pct ").replace("/", " per ")
+        n = re.sub(r"[^a-z0-9]+", "_", n).strip("_") or "col"
+        base, i = n, 2
+        while n in used or n in ("school", "rank", "rank_number", "conference", "conference_rank", "national_rank"):
+            n, i = f"{base}_{i}", i + 1
+        used.add(n)
+        names.append(n)
+    return names
+
+
+def _entry(row, fields, confname, conf_view):
+    e = {"rank": row["conf_rank"] if conf_view else row["rank"]}
+    if conf_view:
+        e["national_rank"] = row["rank"]
+    e["rank_number"] = row["n"]
+    for f, v in zip(fields, row["cells"]):
+        e[f] = v
+    e["conference"] = confname if row["conf"] else None
+    e["school"] = row["conf"] or None
+    if row["conf"] and not conf_view:
+        e["conference_rank"] = row.get("conf_rank")
+    return e
+
+
+def to_public(doc):
+    out = {k: v for k, v in doc.items() if k not in ("sections", "conference")}
+    conf = doc.get("conference", {})
+    out["conference_name"] = conf.get("name")
+    out["conference_teams"] = conf.get("teams", [])
+    out["ncaa"], out["conference"] = {}, {}
+    for section, lists in doc.get("sections", {}).items():
+        out["ncaa"][section], out["conference"][section] = {}, {}
+        who = "teams" if section == "teams" else "players"
+        for l in lists:
+            fields = field_names(l.get("columns", []))
+            meta = {k: l[k] for k in ("label", "short", "source", "status", "error", "total") if k in l}
+            meta["columns"] = [{"field": f, "label": c} for f, c in zip(fields, l.get("columns", []))]
+            rows = l.get("rows", [])
+            top = [_entry(r, fields, conf.get("name"), False) for r in rows if r["top"]]
+            mine = [_entry(r, fields, conf.get("name"), True) for r in rows if r["conf"]]
+            out["ncaa"][section][l["key"]] = {**meta, who: top}
+            out["conference"][section][l["key"]] = {**meta, who: mine}
+    return out
+
+
+def from_public(doc):
+    """Rebuild the flat layout from a file written by to_public (used for the stale fallback)."""
+    if "ncaa" not in doc:
+        return doc
+    sections = {}
+    for section, stats in doc["ncaa"].items():
+        who = "teams" if section == "teams" else "players"
+        sections[section] = []
+        for key, st in stats.items():
+            fields = [c["field"] for c in st.get("columns", [])]
+            rows, seen = [], {}
+            for e in st.get(who, []):
+                cells = [e.get(f, "") for f in fields]
+                r = {"rank": e["rank"], "n": e["rank_number"], "team": e.get("team", ""),
+                     "conf": e.get("school"), "top": True, "cells": cells}
+                if e.get("conference_rank"):
+                    r["conf_rank"] = e["conference_rank"]
+                rows.append(r)
+                seen[(r["n"], tuple(cells))] = r
+            for e in doc["conference"].get(section, {}).get(key, {}).get(who, []):
+                cells = [e.get(f, "") for f in fields]
+                k = (e["rank_number"], tuple(cells))
+                if k in seen:
+                    seen[k]["conf_rank"] = e["rank"]
+                else:
+                    rows.append({"rank": e["national_rank"], "n": e["rank_number"], "team": e.get("team", ""),
+                                 "conf": e.get("school"), "top": False, "cells": cells, "conf_rank": e["rank"]})
+            lst = {k2: st[k2] for k2 in ("label", "short", "source", "status", "error", "total") if k2 in st}
+            lst.update(key=key, section=section, rows=rows,
+                       columns=[c["label"] for c in st.get("columns", [])],
+                       team_col=fields.index("team") if "team" in fields else 0)
+            sections[section].append(lst)
+    return {**{k: v for k, v in doc.items() if k not in ("ncaa", "conference", "conference_name", "conference_teams")},
+            "conference": {"name": doc.get("conference_name"), "teams": doc.get("conference_teams", [])},
+            "sections": sections}
+
+
 # ------------------------------------------------------------------ main
 def strip_times(doc):
     return {k: v for k, v in (doc or {}).items() if k != "generated_at"}
@@ -340,7 +429,7 @@ def main():
 
     BASE = args.base.rstrip("/")
     out = Path(args.out)
-    old = json.loads(out.read_text()) if out.exists() else {}
+    old = from_public(json.loads(out.read_text())) if out.exists() else {}
     old_lists = {l["key"]: l for sec in old.get("sections", {}).values() for l in sec}
 
     fetcher = Fetcher(BASE, args.delay)
@@ -353,7 +442,7 @@ def main():
                 new = {**old, "status": "stale", "error": str(exc)[:300]}
                 if strip_times(new) != strip_times(old):
                     new["generated_at"] = now_iso()
-                    out.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
+                    out.write_text(json.dumps(to_public(new), indent=2, ensure_ascii=False) + "\n")
             return 1
 
         sections = {"skaters": [], "goalies": [], "teams": []}
@@ -400,7 +489,7 @@ def main():
     if strip_times(new) != strip_times(old):
         new["generated_at"] = now_iso()
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
+        out.write_text(json.dumps(to_public(new), indent=2, ensure_ascii=False) + "\n")
         print(f"wrote {out}")
     else:
         print("stats.json unchanged")
