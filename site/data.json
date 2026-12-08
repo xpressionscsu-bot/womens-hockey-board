@@ -2,8 +2,8 @@
   "poll": {
     "source": "https://www.uscho.com/rankings/d-i-womens-poll/",
     "name": "USCHO.com Division I Women's Poll",
-    "poll_date": "2026-11-30",
-    "week_of": "Week of Nov. 30",
+    "poll_date": "2026-12-07",
+    "week_of": "Week of Dec. 7",
     "rows": [
       {
         "rank": 1,
@@ -11,7 +11,7 @@
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Ohio State.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Ohio State_2.png",
         "first_place_votes": 20,
-        "record": "15-1-0",
+        "record": "17-1-0",
         "points": 300,
         "last_rank": 1
       },
@@ -21,59 +21,59 @@
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Wisconsin.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Wisconsin_2.png",
         "first_place_votes": 0,
-        "record": "14-2-0",
-        "points": 275,
-        "last_rank": 3
-      },
-      {
-        "rank": 3,
-        "team": "Minnesota",
-        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Minnesota.png",
-        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Minnesota_2.png",
-        "first_place_votes": 0,
-        "record": "14-2-0",
-        "points": 261,
+        "record": "16-2-0",
+        "points": 280,
         "last_rank": 2
       },
       {
-        "rank": 4,
-        "team": "Princeton",
-        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Princeton.png",
-        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Princeton_2.png",
-        "first_place_votes": 0,
-        "record": "11-2-0",
-        "points": 226,
-        "last_rank": 5
-      },
-      {
-        "rank": 5,
+        "rank": 3,
         "team": "Clarkson",
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Clarkson.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Clarkson_2.png",
         "first_place_votes": 0,
-        "record": "17-3-0",
-        "points": 216,
-        "last_rank": 6
+        "record": "19-3-0",
+        "points": 250,
+        "last_rank": 5
       },
       {
-        "rank": 6,
+        "rank": 4,
+        "team": "Minnesota",
+        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Minnesota.png",
+        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Minnesota_2.png",
+        "first_place_votes": 0,
+        "record": "14-4-0",
+        "points": 248,
+        "last_rank": 3
+      },
+      {
+        "rank": 5,
         "team": "Northeastern",
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Northeastern.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Northeastern_2.png",
         "first_place_votes": 0,
-        "record": "13-2-2",
-        "points": 212,
-        "last_rank": 4
+        "record": "15-2-2",
+        "points": 220,
+        "last_rank": 6
       },
       {
-        "rank": 7,
+        "rank": 6,
         "team": "Connecticut",
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Connecticut.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Connecticut_2.png",
         "first_place_votes": 0,
-        "record": "11-4-3",
-        "points": 170,
-        "last_rank": 9
+        "record": "13-4-3",
+        "points": 192,
+        "last_rank": 7
+      },
+      {
+        "rank": 7,
+        "team": "Princeton",
+        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Princeton.png",
+        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Princeton_2.png",
+        "first_place_votes": 0,
+        "record": "11-4-0",
+        "points": 165,
+        "last_rank": 4
       },
       {
         "rank": 8,
@@ -81,8 +81,8 @@
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Penn State.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Penn State_2.png",
         "first_place_votes": 0,
-        "record": "13-5-0",
-        "points": 154,
+        "record": "15-5-0",
+        "points": 161,
         "last_rank": 8
       },
       {
@@ -91,29 +91,29 @@
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Quinnipiac.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Quinnipiac_2.png",
         "first_place_votes": 0,
-        "record": "12-5-1",
-        "points": 146,
-        "last_rank": 7
+        "record": "14-5-1",
+        "points": 151,
+        "last_rank": 9
       },
       {
         "rank": 10,
-        "team": "Cornell",
-        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Cornell.png",
-        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Cornell_2.png",
-        "first_place_votes": 0,
-        "record": "8-5-1",
-        "points": 131,
-        "last_rank": 10
-      },
-      {
-        "rank": 11,
         "team": "Minnesota Duluth",
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Minnesota Duluth.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Minnesota Duluth_2.png",
         "first_place_votes": 0,
-        "record": "8-6-0",
+        "record": "10-6-0",
+        "points": 118,
+        "last_rank": 11
+      },
+      {
+        "rank": 11,
+        "team": "Cornell",
+        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Cornell.png",
+        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Cornell_2.png",
+        "first_place_votes": 0,
+        "record": "8-6-2",
         "points": 97,
-        "last_rank": 12
+        "last_rank": 10
       },
       {
         "rank": 12,
@@ -121,43 +121,43 @@
         "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Yale.png",
         "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Yale_2.png",
         "first_place_votes": 0,
-        "record": "6-4-2",
-        "points": 65,
-        "last_rank": 13
+        "record": "8-4-2",
+        "points": 89,
+        "last_rank": 12
       },
       {
         "rank": 13,
-        "team": "Colgate",
-        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Colgate.png",
-        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Colgate_2.png",
+        "team": "Mercyhurst",
+        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Mercyhurst.png",
+        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Mercyhurst_2.png",
         "first_place_votes": 0,
-        "record": "10-7-0",
+        "record": "14-5-3",
         "points": 59,
         "last_rank": 14
       },
       {
         "rank": 14,
-        "team": "Mercyhurst",
-        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Mercyhurst.png",
-        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Mercyhurst_2.png",
+        "team": "Colgate",
+        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Colgate.png",
+        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Colgate_2.png",
         "first_place_votes": 0,
-        "record": "12-5-3",
-        "points": 35,
-        "last_rank": 15
+        "record": "10-9-0",
+        "points": 29,
+        "last_rank": 13
       },
       {
         "rank": 15,
-        "team": "St. Cloud State",
-        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\St. Cloud State.png",
-        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\St. Cloud State_2.png",
+        "team": "Brown",
+        "image_path": "D:\\HOCKEY\\Images\\TEAM COLORS\\Brown.png",
+        "image_path_2": "D:\\HOCKEY\\Images\\TEAM COLORS\\Brown_2.png",
         "first_place_votes": 0,
-        "record": "8-10-0",
-        "points": 17,
-        "last_rank": 11
+        "record": "9-4-1",
+        "points": 21,
+        "last_rank": null
       }
     ],
     "status": "ok",
-    "updated_at": "2026-12-01T00:02:55+00:00"
+    "updated_at": "2026-12-08T03:54:52+00:00"
   },
   "standings": {
     "source": "https://wcha.com/standings.aspx?standings=7&path=whockey",
@@ -400,5 +400,5 @@
     "status": "ok",
     "updated_at": "2026-12-06T18:32:44+00:00"
   },
-  "generated_at": "2026-12-06T18:32:44+00:00"
+  "generated_at": "2026-12-08T03:54:52+00:00"
 }
